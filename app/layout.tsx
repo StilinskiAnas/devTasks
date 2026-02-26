@@ -1,23 +1,39 @@
-import { Inter } from "next/font/google"
-import { Toaster } from "react-hot-toast"
-import Navbar from "@/components/Navbar"
+import { Toaster } from "react-hot-toast";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata = {
-  title: "DevTasks | Minimal Task Manager",
-  description: "Modern Next.js Task Manager built with App Router",
-}
+  title: "DEV_TASKS // SYSTEM_ACTIVE",
+  description: "High-Performance Workflow Orchestration.",
+};
 
-export default function RootLayout({ children }: { children: React.ReactNode}) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-slate-50 text-slate-900`}>
-        <Navbar/>
-        <main className="max-w-4xl mx-auto p-4">{children}</main>
-        <Toaster position="bottom-right"/>
+      <body className="antialiased min-h-screen">
+        <Navbar />
+        <main>{children}</main>
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "#0a0a0a",
+              color: "#fff",
+              borderRadius: "0px",
+              border: "1px solid rgba(0, 240, 255, 0.2)",
+              fontFamily: "monospace",
+              textTransform: "uppercase",
+              fontSize: "10px",
+              letterSpacing: "0.1em",
+              padding: "16px",
+            },
+          }}
+        />
       </body>
     </html>
-  )
+  );
 }
