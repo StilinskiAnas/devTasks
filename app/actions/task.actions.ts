@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { taskSchema } from "@/lib/validations";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 
 async function requireUser() {
     const session = await getServerSession(authOptions);
@@ -25,7 +25,7 @@ export async function addTask(formData: FormData){
         data: { title, userId },
     });
 
-    revalidateTag("tasks", "page");
+    revalidatePath("/dashboard");
     return { success: true };
 }
 
@@ -37,7 +37,7 @@ export async function toggleTask(id: string, completed: boolean){
         where: { id, userId },
         data: { completed: !completed }
     });
-    revalidateTag("tasks", "page");
+    revalidatePath("/dashboard");
     return { success: true };
 }
 
@@ -46,6 +46,6 @@ export async function deleteTask(id: string){
     if (!userId) return { success: false, message: "Unauthorized"};
 
     await prisma.task.delete({ where: { id, userId }});
-    revalidateTag("tasks", "page");
+    revalidatePath("/dashboard");
     return { success: true };
 }

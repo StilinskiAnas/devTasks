@@ -17,6 +17,7 @@
 
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -25,6 +26,26 @@
 - [Database Schema](#database-schema)
 - [API Reference](#api-reference)
 - [Next.js Concepts Covered](#nextjs-concepts-covered)
+
+---
+
+## Screenshots
+
+**Landing Page**
+
+![Landing Page](screenshots/screencapture-localhost-3000-2026-02-26-04_08_47.png)
+
+**Login**
+
+![Login](screenshots/screencapture-localhost-3000-login-2026-02-26-04_09_05.png)
+
+**Dashboard**
+
+![Dashboard](screenshots/screencapture-localhost-3000-dashboard-2026-02-26-04_11_30.png)
+
+**Task Detail**
+
+![Task Detail](screenshots/screencapture-localhost-3000-dashboard-tasks-cmm2y4b3u000243qtsmyi5m7j-2026-02-26-04_12_24.png)
 
 ---
 
@@ -253,4 +274,3 @@ npm run lint     # Run ESLint
 ## License
 
 Distributed under the [MIT License](LICENSE).
-# devTasks
