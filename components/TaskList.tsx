@@ -3,9 +3,10 @@
 import { deleteTask, toggleTask } from "@/app/actions/task.actions";
 import type { Task } from "@/app/generated/prisma";
 import Link from "next/link";
-import { useOptimistic } from "react";
+import { useOptimistic, useTransition } from "react";
 
 export default function TaskList({ initialTasks }: { initialTasks: Task[] }) {
+  const [isPending, startTransition] = useTransition();
   const [optimisticTasks, addOptimisticTask] = useOptimistic(
     initialTasks,
     (state, { id, type }: { id: string; type: "toggle" | "delete" }) => {
@@ -43,11 +44,13 @@ export default function TaskList({ initialTasks }: { initialTasks: Task[] }) {
                 <input
                   type="checkbox"
                   checked={task.completed}
-                  onChange={async () => {
-                    addOptimisticTask({ id: task.id, type: "toggle" });
-                    const result = await toggleTask(task.id, task.completed);
-                    if (!result.success)
+                  onChange={() => {
+                    startTransition(async () => {
                       addOptimisticTask({ id: task.id, type: "toggle" });
+                      const result = await toggleTask(task.id, task.completed);
+                      if (!result.success)
+                        addOptimisticTask({ id: task.id, type: "toggle" });
+                    });
                   }}
                   className="appearance-none w-5 h-5 border-2 border-white/20 cursor-pointer checked:bg-cyan checked:border-cyan hover:border-cyan/50 transition-all rounded-none"
                 />
@@ -79,10 +82,12 @@ export default function TaskList({ initialTasks }: { initialTasks: Task[] }) {
                 VIEW
               </Link>
               <button
-                onClick={async () => {
-                  addOptimisticTask({ id: task.id, type: "delete" });
-                  const result = await deleteTask(task.id);
-                  if (!result.success) window.location.reload();
+                onClick={() => {
+                  startTransition(async () => {
+                    addOptimisticTask({ id: task.id, type: "delete" });
+                    const result = await deleteTask(task.id);
+                    if (!result.success) window.location.reload();
+                  });
                 }}
                 className="text-[9px] font-mono font-bold text-foreground/20 hover:text-magenta uppercase tracking-widest transition-colors"
               >
