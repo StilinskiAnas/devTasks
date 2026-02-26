@@ -52,7 +52,8 @@ export default function Login() {
           toast.error("Invalid credentials");
         } else {
           toast.success("Access Granted.");
-          router.replace("/dashboard");
+          router.push("/dashboard");
+          router.refresh();
         }
       }
     } finally {
